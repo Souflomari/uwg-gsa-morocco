@@ -1,0 +1,32 @@
+UWG GSA Pipeline - Weekend Run Summary
+============================================================
+Start:    2026-05-22T13:34:22.998075
+End:      2026-05-22T13:36:35.029851
+Duration: 0.04 hours
+
+Morris screening:
+  Combinations:  60/60 completed
+  Total runs:    18952 successful, 248 errors
+  Error rate:    1.3%
+
+Sobol analysis:
+  Combinations:  2 completed
+  Total runs:    11085 successful, 179 errors
+  Error rate:    1.6%
+
+Outputs:
+  Morris results:  results/morris_results.csv
+  Sobol results:   results/sobol_results.csv
+  Per-combo CSVs:  results/{morris,sobol}/*/results.csv
+  Figures:         results/figures/*.png
+  Morris rankings: results/morris/morris_rankings.csv
+  Top parameters:  results/morris/top_parameters.json
+  Sobol indices:   results/sobol/sobol_indices.csv
+  Manuscript:      manuscript/article2.tex
+  PDF (if built):  manuscript/article2.pdf
+
+Next steps:
+  1. Review manuscript/article2.tex and edit as needed
+  2. Compile: cd manuscript && pdflatex article2.tex
+  3. If not all combos completed, re-run: python run_weekend.py
+     (resumes from checkpoints automatically)

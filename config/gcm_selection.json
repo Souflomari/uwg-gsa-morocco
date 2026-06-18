@@ -1,0 +1,126 @@
+{
+  "method": "ensemble_median_tas_mean",
+  "description": "Per-city GCM selected by closest annual tas_mean to 9-GCM ensemble median. Computed from Article 1 all_indicators.csv.",
+  "cities": {
+    "Casablanca": {
+      "epw_basename": "MAR_CS_Casablanca-Anfa.601550_TMYx.2009-2023",
+      "zone": "3C",
+      "lat": 33.57,
+      "lon": -7.67,
+      "scenarios": {
+        "baseline": {
+          "gcm": null,
+          "epw_subdir": "02_baseline_epw"
+        },
+        "ssp245_2050": {
+          "gcm": "INM-CM5-0",
+          "tas_median": 19.43,
+          "tas_selected": 19.43,
+          "epw_subdir": "04_future_epw"
+        },
+        "ssp585_2070": {
+          "gcm": "INM-CM5-0",
+          "tas_median": 20.77,
+          "tas_selected": 20.77,
+          "epw_subdir": "04_future_epw"
+        }
+      }
+    },
+    "Tangier": {
+      "epw_basename": "MAR_TC_Tangier-Battuta.AP.601010_TMYx.2009-2023",
+      "zone": "3C",
+      "lat": 35.73,
+      "lon": -5.90,
+      "scenarios": {
+        "baseline": {
+          "gcm": null,
+          "epw_subdir": "02_baseline_epw"
+        },
+        "ssp245_2050": {
+          "gcm": "ACCESS-CM2",
+          "tas_median": 20.31,
+          "tas_selected": 20.31,
+          "epw_subdir": "04_future_epw"
+        },
+        "ssp585_2070": {
+          "gcm": "INM-CM5-0",
+          "tas_median": 21.72,
+          "tas_selected": 21.72,
+          "epw_subdir": "04_future_epw"
+        }
+      }
+    },
+    "Fes": {
+      "epw_basename": "MAR_FK_Fes.Sais.AP.601410_TMYx.2009-2023",
+      "zone": "3A",
+      "lat": 33.93,
+      "lon": -4.97,
+      "scenarios": {
+        "baseline": {
+          "gcm": null,
+          "epw_subdir": "02_baseline_epw"
+        },
+        "ssp245_2050": {
+          "gcm": "CNRM-CM6-1",
+          "tas_median": 18.71,
+          "tas_selected": 18.71,
+          "epw_subdir": "04_future_epw"
+        },
+        "ssp585_2070": {
+          "gcm": "IPSL-CM6A-LR",
+          "tas_median": 21.22,
+          "tas_selected": 21.22,
+          "epw_subdir": "04_future_epw"
+        }
+      }
+    },
+    "Marrakech": {
+      "epw_basename": "MAR_MS_Marrakesh-Menara.AP.602300_TMYx.2009-2023",
+      "zone": "2B",
+      "lat": 31.63,
+      "lon": -8.03,
+      "scenarios": {
+        "baseline": {
+          "gcm": null,
+          "epw_subdir": "02_baseline_epw"
+        },
+        "ssp245_2050": {
+          "gcm": "EC-Earth3",
+          "tas_median": 19.26,
+          "tas_selected": 19.26,
+          "epw_subdir": "04_future_epw"
+        },
+        "ssp585_2070": {
+          "gcm": "ACCESS-CM2",
+          "tas_median": 20.40,
+          "tas_selected": 20.40,
+          "epw_subdir": "04_future_epw"
+        }
+      }
+    },
+    "Agadir": {
+      "epw_basename": "MAR_SS_Agadir-Massira.Intl.AP.602520_TMYx.2009-2023",
+      "zone": "3B",
+      "lat": 30.38,
+      "lon": -9.57,
+      "scenarios": {
+        "baseline": {
+          "gcm": null,
+          "epw_subdir": "02_baseline_epw"
+        },
+        "ssp245_2050": {
+          "gcm": "CNRM-CM6-1",
+          "tas_median": 20.61,
+          "tas_selected": 20.61,
+          "epw_subdir": "04_future_epw"
+        },
+        "ssp585_2070": {
+          "gcm": "GFDL-ESM4",
+          "tas_median": 22.17,
+          "tas_selected": 22.17,
+          "epw_subdir": "04_future_epw"
+        }
+      }
+    }
+  }
+}

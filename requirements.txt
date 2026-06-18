@@ -1,0 +1,8 @@
+uwg==5.8.13
+SALib==1.5.2
+ladybug-comfort>=0.18.107
+ladybug-core>=0.44.39
+numpy>=2.0
+pandas>=2.0
+matplotlib>=3.5
+scipy>=1.9.3

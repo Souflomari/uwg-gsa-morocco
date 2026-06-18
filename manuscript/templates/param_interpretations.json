@@ -1,0 +1,92 @@
+{
+  "bldheight": {
+    "group": "Geometry",
+    "short": "average building height",
+    "mechanism": "Building height governs canyon shading depth, sky-view factor, and mechanical turbulence production. Taller canyons trap longwave radiation overnight, directly amplifying nocturnal UHI intensity, while simultaneously casting deeper daytime shadows that partially offset sensible heat accumulation.",
+    "discussion": "The prominence of building height is consistent with canonical urban-canyon energy-balance studies \\citep{oke1982,erell2011}: the ratio between the height-dependent radiative-trap enhancement and the height-dependent shading mitigation is rarely neutral, and in Moroccan contexts the trapping effect typically dominates for heights above approximately 12--15 m. For mitigation, height reductions are generally infeasible in built-up districts, but the sensitivity identified here suggests that any future densification policy should weigh the UHI penalty of taller typologies against their other benefits."
+  },
+  "blddensity": {
+    "group": "Geometry",
+    "short": "building plan density",
+    "mechanism": "Plan density sets the fraction of horizontal surface occupied by buildings, which directly controls the ratio of thermally massive impervious surface to potentially pervious or vegetated surface. It also determines the canyon wall-area available for radiative exchange and the anthropogenic-heat emission intensity per unit area.",
+    "discussion": "Building density's high sensitivity reflects its dual role as both a morphological and material-balance driver. In dense medina contexts, where density approaches 0.7, even small modifications (e.g.\\ strategic plot-scale greening or courtyard preservation) can translate into meaningful UHI reductions. In modern low-density districts, the marginal sensitivity is lower but still non-negligible, suggesting that infill densification policies should include explicit UHI impact assessments."
+  },
+  "vertohor": {
+    "group": "Geometry",
+    "short": "vertical-to-horizontal (canyon aspect) ratio",
+    "mechanism": "The canyon aspect ratio (building height divided by canyon width) is a first-order determinant of sky-view factor, shortwave multiple-reflection, and longwave trapping. Deep canyons exhibit strong daytime shading but significant nocturnal trapping; shallow canyons behave closer to open surfaces with stronger radiative cooling at night.",
+    "discussion": "Canyon aspect ratio consistently ranks among the strongest drivers of nocturnal UHI in both traditional medina (high \\texttt{vertohor}) and modernist street-grid (low \\texttt{vertohor}) contexts. The non-monotonic relationship between aspect ratio and daytime UTCI --- where shading benefits can offset trapping penalties up to a threshold --- suggests an optimization opportunity for design guidelines targeting pedestrian comfort rather than air-temperature minimization alone."
+  },
+  "treecover": {
+    "group": "Vegetation",
+    "short": "tree coverage fraction",
+    "mechanism": "Tree canopy cover contributes UHI mitigation through three coupled mechanisms: direct shading of absorbent surfaces (reducing sensible heat gain), evapotranspiration (latent heat sink), and albedo modification. The tree-latent fraction (\\texttt{treelat}) controls the partitioning between sensible and latent cooling.",
+    "discussion": "Tree coverage's influence strengthens in hotter, drier archetypes (particularly the Marrakech and Agadir cases) where daytime evapotranspiration can offer substantial latent cooling, provided irrigation is available. In Moroccan medinas, where historical courtyards already host tree plantings, preservation of the existing canopy should be prioritized; in newly developed districts, aggressive targets (e.g.\\ 25--30\\% canopy cover) are justified on the basis of the sensitivity identified here."
+  },
+  "grasscover": {
+    "group": "Vegetation",
+    "short": "grass coverage fraction",
+    "mechanism": "Grass surfaces provide partial evapotranspirative cooling and a lower Bowen ratio than paved or bare soil surfaces. Their impact is generally smaller than that of tree canopy owing to the absence of shading and the vulnerability of grass to desiccation under Moroccan summer conditions.",
+    "discussion": "Grass cover's relatively modest sensitivity in our results should be interpreted cautiously: UWG's treatment of grass is simplified and assumes adequate soil moisture throughout the year, which overestimates its summertime cooling capacity in cities with limited irrigation. Real-world deployment of grass surfaces in Marrakech or F\\`es would require water-supply planning that UWG does not represent."
+  },
+  "treelat": {
+    "group": "Vegetation",
+    "short": "tree latent heat fraction",
+    "mechanism": "The fraction of incident radiation that trees partition into latent (evapotranspiration) versus sensible heat. High latent fractions (approaching 0.9) correspond to well-irrigated, actively transpiring canopies; lower values (0.4--0.5) correspond to drought-stressed or dormant canopies.",
+    "discussion": "This parameter captures tree species and irrigation-regime uncertainty. Its sensitivity rank provides an indirect argument for species selection favouring drought-tolerant, high-transpiring taxa in Moroccan cities where water availability constrains the upper bound of \\texttt{treelat}."
+  },
+  "vegroof": {
+    "group": "Vegetation",
+    "short": "vegetated-roof fraction",
+    "mechanism": "Green roofs modify the roof surface energy balance by elevating evapotranspiration, lowering effective surface temperature, and providing thermal mass. Their efficacy is strongly coupled to maintenance and irrigation.",
+    "discussion": "Vegetated roofs appear as a secondary driver in most combinations, reflecting the low absolute area they cover relative to walls and streets in Moroccan morphologies. In the commercial typology (higher \\texttt{vegroof} in our nominal configuration), their influence becomes more visible."
+  },
+  "vegalbedo": {
+    "group": "Vegetation",
+    "short": "vegetation albedo",
+    "mechanism": "The shortwave reflectance of vegetated surfaces, which controls absorbed solar radiation and thus sensible heat production over the vegetated fraction of the canyon.",
+    "discussion": "Vegetation albedo plays a secondary role relative to impervious-surface albedos, but its effect is non-negligible in high-vegetation archetypes. The narrow realistic range (0.15--0.35) places a natural cap on achievable gains."
+  },
+  "sensAnthropHeat": {
+    "group": "Traffic",
+    "short": "sensible anthropogenic heat flux",
+    "mechanism": "Ground-level sensible heat release from traffic, pedestrians, and outdoor equipment, injected directly into the canyon air. Unlike building waste heat, this term bypasses any wall or roof thermal buffering.",
+    "discussion": "The sensitivity of anthropogenic heat reflects its direct injection into the canyon and its concentration in high-density commercial zones. Traffic-electrification policies and cool-district programs that reduce outdoor equipment heat can be evaluated against the marginal UHI per W/m\\textsuperscript{2} quantified here \\citep{sailor2011}."
+  },
+  "albwall": {
+    "group": "Materials",
+    "short": "wall albedo",
+    "mechanism": "Shortwave reflectance of vertical wall surfaces. Higher wall albedo reduces absorbed solar radiation and, via canyon geometry, affects the sky-view-factor-weighted shortwave balance.",
+    "discussion": "Wall albedo is a classical lever in passive UHI mitigation. Its sensitivity is modulated by the canyon aspect ratio: deep canyons see fewer direct-beam impacts but more multiple-reflection, partially dampening the benefit of white walls \\citep{akbari2016}."
+  },
+  "albroof": {
+    "group": "Materials",
+    "short": "roof albedo",
+    "mechanism": "Roof surface reflectance, which directly controls the shortwave balance of the largest horizontal man-made surface. Cool-roof policies (raising albedo from 0.15 to 0.65) are a well-documented mitigation strategy \\citep{akbari2016}.",
+    "discussion": "Roof albedo's prominence reflects the outsized contribution of roof area to the building-envelope energy balance. In Moroccan commercial zones where roof areas are extensive, cool-roof mandates are directly supported by the sensitivity identified here."
+  },
+  "albroad": {
+    "group": "Materials",
+    "short": "road (pavement) albedo",
+    "mechanism": "Shortwave reflectance of the horizontal ground surface within the canyon. Higher road albedo reduces absorbed solar radiation during the day, but the reflected shortwave can be partially intercepted by opposing walls in deep canyons.",
+    "discussion": "Road albedo exhibits particularly strong influence in high-aspect-ratio medina canyons and low-rise suburban streets. Its practical implementation (cool pavements) is technically mature \\citep{akbari2016}, though pedestrian-level visual-glare concerns must be considered in dense commercial zones."
+  },
+  "shgc": {
+    "group": "Building energy",
+    "short": "glazing Solar Heat Gain Coefficient",
+    "mechanism": "The fraction of incident solar radiation transmitted through glazing into building interiors, driving cooling loads and, via waste-heat release, affecting canyon temperatures.",
+    "discussion": "SHGC operates on UHI indirectly through its impact on cooling consumption and subsequent waste-heat rejection to the canyon. Its sensitivity is greatest in the commercial typology where glazing ratios are highest. Upgrading existing buildings to low-SHGC glazing offers a dual energy/UHI co-benefit that directly supports current Moroccan building-code revisions."
+  },
+  "fracheatcanyon": {
+    "group": "Building energy",
+    "short": "fraction of HVAC waste heat to canyon",
+    "mechanism": "Partitioning of building-system waste heat between the canyon (affecting outdoor air) and above-rooftop levels (affecting the mixed urban boundary layer but not pedestrian comfort). Air-conditioning condenser placement (street-level vs.\\ roof-mounted) directly controls this ratio.",
+    "discussion": "This parameter's strong influence on nocturnal UHI in scenarios with high cooling demand (particularly SSP5-8.5/2070) reinforces the case for rooftop condenser placement and district-cooling loop installation as UHI-mitigation measures in addition to their energy-efficiency benefits."
+  },
+  "uvalue_wall": {
+    "group": "Building energy",
+    "short": "wall U-value (thermal transmittance)",
+    "mechanism": "Overall thermal transmittance of the opaque wall assembly. Lower U-values reduce conductive heat loss from interiors (reducing heating) but also reduce diurnal heat storage/release into the canyon.",
+    "discussion": "Wall U-value's sensitivity is bidirectional: insulating walls simultaneously reduces cooling-related waste-heat release and modifies the urban-canopy heat storage profile. Its ranking in our results is higher than a simple building-scale intuition would suggest, because UWG explicitly couples envelope performance to canyon air temperature."
+  }
+}

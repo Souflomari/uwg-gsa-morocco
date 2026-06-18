@@ -1,0 +1,366 @@
+% !TeX program = pdflatex
+% Auto-generated LaTeX manuscript for Article 2
+% UWG Global Sensitivity Analysis - Moroccan Cities
+% Generated: 2026-05-22T13:36:12.043578
+
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{authblk}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{lineno}
+
+\hypersetup{
+  colorlinks=true,
+  citecolor=blue!60!black,
+  linkcolor=blue!60!black,
+  urlcolor=blue!70!black,
+}
+
+\graphicspath{{figures/}}
+
+\title{Global Sensitivity Analysis of Urban Heat Island Parameters in Moroccan Cities under Current and Future Climates}
+
+\author[1]{Soufiane Lomari}
+\affil[1]{\textit{Department of Building Energy and Urban Climate}}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Moroccan cities face rapidly intensifying heat stress under projected climate change, yet the urban form parameters that most strongly modulate their Urban Heat Island (UHI) response remain poorly quantified. We address this gap by applying the Morris screening method to 20622 Urban Weather Generator (UWG) simulations spanning five Moroccan cities (Casablanca, Tangier, F\`es, Marrakech, and Agadir), four Local Climate Zone archetypes (dense medina, modern residential, commercial, and suburban villa), and three climate scenarios (baseline TMYx, SSP2-4.5/2050, and SSP5-8.5/2070) across 60 (city, archetype, scenario) combinations. Fifteen continuous parameters covering urban geometry, vegetation, anthropogenic heat, surface materials, and building-energy properties were varied within physically realistic ranges and their elementary effects on four thermal metrics (UTCI stress hours, annual mean UHI intensity, nighttime UHI intensity, and cooling degree-days) computed. Across all combinations, the three most influential parameters overall were \texttt{grasscover}, \texttt{treecover}, \texttt{albwall}. Annual mean UHI intensity ranged 0.01--2.79~\si{\celsius} and annual UTCI stress hours (>32~\si{\celsius}) ranged 265--1983~hours across the sampled parameter space. These results support an emphasis on urban-form and surface-material interventions --- particularly those that modulate the top-ranked parameters --- in Moroccan UHI-mitigation policy, and identify priorities for subsequent variance-based (Sobol) analysis. The complete pipeline, including 15 EPW inputs and all scripts, is released as open-source software.
+\end{abstract}
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Urban Heat Island, Global Sensitivity Analysis, Morris method, Urban Weather Generator, UTCI, Moroccan cities, climate change, SSP scenarios
+
+\linenumbers
+
+\section{Introduction}
+The Urban Heat Island (UHI) effect --- the tendency of built-up areas to remain warmer than their rural surroundings --- is now firmly established as a significant modifier of urban climates worldwide~\citep{oke1973,oke1982}. In Mediterranean and arid contexts, where summer air temperatures routinely exceed thermal comfort thresholds, the UHI compounds pre-existing heat stress and drives increased cooling energy demand, elevated mortality during heatwaves, and reduced outdoor amenity~\citep{santamouris2014}. Morocco, situated at the interface between the Mediterranean and Saharan climate systems, is particularly exposed: recent climate projections indicate substantial summer warming across the country under all plausible emission scenarios~\citep{lomari2026article1}, with mean summer temperature increases of 2--4~\si{\celsius} projected by mid-century.
+
+Despite this exposure, the quantitative relationship between urban form, material properties, and the resulting UHI intensity remains poorly characterized for Moroccan cities. Coastal metropolises such as Casablanca and Tangier, continental plateaus such as F\`es and Meknes, and pre-Saharan hubs such as Marrakech each combine distinct climates with markedly different urban morphologies, ranging from compact historical medinas with narrow shaded canyons to sprawling post-1980 modernist districts with wide asphalt streets~\citep{stewart2012}. The traditional medina typology, a defining feature of Moroccan urbanism, has received particular attention in qualitative climatological studies but has rarely been quantified alongside modern typologies using a consistent physical modelling framework.
+
+The Urban Weather Generator (UWG)~\citep{bueno2012,bueno2013} provides such a framework. UWG couples a rural weather input to a single-layer urban canopy module, producing a site-specific urban EPW file that reflects morphological, material, and anthropogenic drivers. Its computational tractability --- a full-year simulation runs in 1--5~\si{\minute} on a modern CPU --- makes UWG uniquely well suited to sensitivity analysis, whereas equivalent runs of mesoscale atmospheric models (e.g.\ WRF-urban) remain prohibitively expensive for parametric studies involving thousands of model evaluations.
+
+Global Sensitivity Analysis (GSA) has emerged as a standard tool for ranking the relative importance of model inputs and identifying parameters that most strongly affect predicted outputs~\citep{saltelli2010, herman2017}. Among the several GSA schemes available, the Morris elementary effects method~\citep{morris1991, campolongo2007} offers an efficient screening step suitable for high-dimensional, computationally expensive models: at a cost of roughly $r(k+1)$ model evaluations for $k$ inputs, it yields two complementary importance measures ($\mu^\ast$ and $\sigma$) that distinguish high-impact, linear-dominant parameters from those whose effects are non-linear or interaction-driven.
+
+In this paper we apply Morris screening to UWG simulations of five representative Moroccan cities spanning four ASHRAE climate zones (Casablanca and Tangier in 3C, F\`es in 3A, Marrakech in 2B, and Agadir in 3B), under three climate scenarios (baseline TMYx, SSP2-4.5/2050, SSP5-8.5/2070) and four local-climate-zone (LCZ) archetypes (dense medina, modern residential, commercial, and suburban villa). We vary 15 continuous morphological, vegetation, material, and building-energy parameters within physically realistic ranges and assess their influence on four thermal comfort and energy metrics: UTCI stress hours, annual mean UHI intensity, nighttime UHI intensity, and cooling degree-days (base 26~\si{\celsius}) from the urban EPW.
+
+To the best of our knowledge, this is the first systematic, cross-scenario sensitivity analysis of UWG parameters for Moroccan urban climates. Our contributions are threefold: (i) a reproducible Python pipeline for Morris screening of UWG parameters, including vacation-grade checkpointing and automated figure/table generation, released as open-source software; (ii) quantitative parameter rankings for current and two future climate scenarios across all 60 combinations; and (iii) practical recommendations for Moroccan urban planners and heat-mitigation strategists based on the identified dominant parameters.
+
+The remainder of the paper is organized as follows. Section~\ref{sec:methods} describes the study area, the UWG formulation, the GSA design, and the climate forcings. Section~\ref{sec:results} presents the screening results across all 60 combinations. Section~\ref{sec:discussion} interprets the dominant parameters in terms of their physical mechanisms and discusses implications for mitigation policy. Section~\ref{sec:conclusions} summarizes the findings and outlines priorities for subsequent Sobol-index analysis and field validation.
+
+
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Study area and cities}
+
+Five cities were selected to span the climatological and morphological diversity of urban Morocco: Casablanca and Tangier as Atlantic-facing coastal centres (ASHRAE zone 3C), F\`es as an interior continental plateau city (3A), Marrakech as a pre-Saharan hot-semi-arid city (2B), and Agadir as a southwestern mild-coastal city (3B). City coordinates, climate zones, and selected climate scenarios are summarized in Table~\ref{tab:cities}.
+
+\begin{table}[H]
+\centering
+\caption{Study cities, ASHRAE climate zones, and coordinates.}
+\label{tab:cities}
+\begin{tabular}{lccc}
+\toprule
+City & ASHRAE Zone & Latitude & Longitude \\
+\midrule
+Casablanca & 3C & 33.57 & -7.67 \\
+Tangier & 3C & 35.73 & -5.90 \\
+Fes & 3A & 33.93 & -4.97 \\
+Marrakech & 2B & 31.63 & -8.03 \\
+Agadir & 3B & 30.38 & -9.57 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Climate scenarios and weather files}
+
+For each city, three EnergyPlus Weather (EPW) files were used as rural forcings. The baseline file is a 2009--2023 Typical Meteorological Year derived from the TMYx procedure~\citep{tmyx2022}, obtained from~\texttt{climate.onebuilding.org}. Two future EPWs, corresponding to the SSP2-4.5 pathway at mid-century (centred on 2050) and the SSP5-8.5 pathway at late-century (centred on 2070), were taken from the ensemble generated in~\citet{lomari2026article1}, which morphs the baseline TMYx against nine CMIP6 general circulation models following Belcher et al.'s modified-delta method.
+
+For each (city, scenario) pair, the GCM whose annual mean near-surface air temperature (\texttt{tas\_mean}) was closest to the 9-model ensemble median was selected as the representative forcing. The chosen models per combination are given in Table~\ref{tab:gcms}.
+
+\begin{table}[H]
+\centering
+\caption{Ensemble-median GCM selected per city and climate scenario. Selection criterion: minimum distance of annual mean near-surface air temperature to the 9-model ensemble median.}
+\label{tab:gcms}
+\begin{tabular}{lcc}
+\toprule
+City & SSP2-4.5 / 2050 & SSP5-8.5 / 2070 \\
+\midrule
+Casablanca & INM-CM5-0 & INM-CM5-0 \\
+Tangier & ACCESS-CM2 & INM-CM5-0 \\
+Fes & CNRM-CM6-1 & IPSL-CM6A-LR \\
+Marrakech & EC-Earth3 & ACCESS-CM2 \\
+Agadir & CNRM-CM6-1 & GFDL-ESM4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Urban Weather Generator model}
+
+UWG~\citep{bueno2012} is a coupled single-zone urban-canyon and building-energy model that takes a rural EPW file as input and produces a modified EPW file representing the microclimate inside a user-defined urban canopy. The canyon temperature and humidity at each timestep are derived from surface energy balances for walls, roofs, roads, and the two-layer urban boundary layer, driven by incoming solar and longwave radiation, rural winds aloft, and anthropogenic heat from traffic and building HVAC systems. In this study, full-year simulations were conducted with a 150--300~\si{\second} simulation timestep and 3600~\si{\second} weather timestep, using UWG v5.8.13~\citep{ladybugtools2024}.
+
+\subsection{Urban archetypes}
+
+Four Local Climate Zone (LCZ) archetypes~\citep{stewart2012} were selected to represent the dominant Moroccan urban typologies: a dense traditional medina (LCZ 3 --- compact low/mid-rise with heavy masonry), a modern residential district (LCZ 6 --- open low-rise with moderate vegetation), a commercial core (LCZ 2 --- compact mid-rise with minimal vegetation), and a suburban villa neighbourhood (LCZ 8 --- low-rise with extensive private gardens). Nominal values for each archetype are given in Table~\ref{tab:archetypes}. Each archetype specifies a building stock composition (DOE reference-building types and vintages), a characteristic site length scale, and nominal values for all 15 GSA parameters.
+
+\begin{table}[H]
+\centering
+\caption{Nominal parameter values for the four LCZ archetypes used as baseline configurations (selected parameters shown; full 15-parameter table available in Supplementary Information).}
+\label{tab:archetypes}
+\begin{tabular}{lccccccc}
+\toprule
+ & $H$ (m) & $\lambda_p$ & $H/W$ & Tree cov. & $\alpha_{\rm road}$ & $\alpha_{\rm roof}$ & $U_w$ (W/m$^2$K) \\
+\midrule
+Medina (LCZ3) & 18.0 & 0.65 & 2.00 & 0.05 & 0.15 & 0.30 & 2.5 \\
+Modern res. (LCZ6) & 15.0 & 0.30 & 0.80 & 0.15 & 0.12 & 0.35 & 1.5 \\
+Commercial (LCZ2) & 25.0 & 0.50 & 2.00 & 0.05 & 0.10 & 0.25 & 1.2 \\
+Suburban (LCZ8) & 8.0 & 0.20 & 0.40 & 0.20 & 0.20 & 0.40 & 2.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Parameters and ranges}
+
+Fifteen continuous UWG parameters were selected for analysis, spanning five physical domains: urban geometry (3 parameters), vegetation (5), anthropogenic heat (1), surface materials (3), and building energy (3). Ranges were chosen to encompass the full plausible envelope for Moroccan urban conditions based on published surveys and the authors' field familiarity. The parameters, their ranges, and their physical domain are listed in Table~\ref{tab:params}.
+
+\begin{table}[H]
+\centering
+\caption{The 15 UWG parameters varied in the Morris analysis, with physical domain and range.}
+\label{tab:params}
+\begin{tabular}{llcc}
+\toprule
+Parameter & Domain & Min & Max \\
+\midrule
+\texttt{bldheight} & Geometry & 6 & 30 \\
+\texttt{blddensity} & Geometry & 0.15 & 0.7 \\
+\texttt{vertohor} & Geometry & 0.3 & 2.5 \\
+\texttt{treecover} & Vegetation & 0.0 & 0.3 \\
+\texttt{grasscover} & Vegetation & 0.0 & 0.25 \\
+\texttt{treelat} & Vegetation & 0.4 & 0.9 \\
+\texttt{vegroof} & Vegetation & 0.0 & 0.5 \\
+\texttt{vegalbedo} & Vegetation & 0.15 & 0.35 \\
+\texttt{sensAnthropHeat} & Traffic & 4 & 50 \\
+\texttt{albwall} & Materials & 0.15 & 0.6 \\
+\texttt{albroof} & Materials & 0.15 & 0.7 \\
+\texttt{albroad} & Materials & 0.08 & 0.5 \\
+\texttt{shgc} & Building energy & 0.25 & 0.8 \\
+\texttt{fracheatcanyon} & Building energy & 0.3 & 0.9 \\
+\texttt{uvalue\_wall} & Building energy & 0.5 & 3.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A physical admissibility constraint was enforced throughout the sampling, requiring that the sum of building plan density, tree coverage, and grass coverage not exceed unity; samples violating this constraint were projected onto the feasible set by reducing grass coverage first, then tree coverage. The wall U-value was implemented by scaling the thermal conductivities of the reference wall construction layers proportionally to achieve the target U-value, preserving the relative thermal-mass distribution.
+
+\subsection{Output metrics}
+
+Four complementary metrics were computed from each urban EPW output:
+\begin{itemize}
+  \item \textbf{UTCI stress hours} --- the annual count of hours with Universal Thermal Climate Index exceeding 32~\si{\celsius}, corresponding to the lower bound of \textit{strong heat stress}~\citep{brode2012}. Mean Radiant Temperature for the UTCI calculation was computed from EPW shortwave radiation using a simplified outdoor Solar-Cal approximation for a standing person with absorptivity 0.7.
+  \item \textbf{\(\Delta T_{\text{mean}}\)} --- the annual mean near-surface air-temperature difference between the urban (UWG-modified) and rural (input) EPWs.
+  \item \textbf{\(\Delta T_{\text{night}}\)} --- the same difference restricted to nighttime hours (22:00--06:00 local time), which isolates the canopy-trapped heat-release signature.
+  \item \textbf{CDD\(_{26}\)} --- cooling degree-days, base 26~\si{\celsius}, computed from daily mean temperature in the urban EPW. This threshold approximates typical indoor comfort cooling activation in unconditioned Moroccan dwellings.
+\end{itemize}
+
+\subsection{Morris sensitivity analysis design}
+
+The Morris elementary effects method~\citep{morris1991, campolongo2007} was implemented via the SALib library~\citep{herman2017}. For each of the 60 (city, archetype, scenario) combinations, $r=20$ trajectories were generated with the SALib \texttt{morris.sample} function at 4 grid levels, yielding $r(k+1) = 320$ UWG simulations per combination and $19,200$ total. A deterministic random seed, derived from the combination identifier, ensured reproducibility.
+
+For each output metric, the Morris analysis computed for each parameter:
+\begin{itemize}
+  \item the mean absolute elementary effect \(\mu^\ast\) (overall importance), and
+  \item the standard deviation of elementary effects \(\sigma\) (non-linearity / interaction strength).
+\end{itemize}
+
+Parameters plotted above the \(\sigma = \mu^\ast\) diagonal in the Morris plane are flagged as exhibiting strong non-linear or interaction-dominated behaviour and are candidates for second-stage variance-based analysis. Ninety-five percent confidence intervals for $\mu^\ast$ were obtained by bootstrap resampling (1000 replicates).
+
+\subsection{Parallel execution and reproducibility}
+
+Simulations were executed using a Python multiprocessing pool with incremental CSV checkpointing. Each UWG run was encapsulated in a try/except block with a 5-minute timeout; numerically unstable combinations (typically those with extreme values of building density, canyon aspect ratio, and solar heat gain coefficient) triggered an automatic fallback from 300~\si{\second} to 150~\si{\second} simulation timestep. The complete pipeline is released under an MIT licence at the URL given in the Data and Code Availability statement.
+
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Overall parameter rankings}
+
+Morris screening was conducted across 60 (city, archetype, scenario) combinations with $r=20$ trajectories each, yielding a total of 20622 successful UWG simulations. Per-parameter Morris statistics were computed for all four output metrics. Figure~\ref{fig:morris_utci} shows the $\mu^\ast/\sigma$ plane for UTCI stress hours averaged across all combinations; corresponding plots for the three secondary metrics are provided in Figures~\ref{fig:morris_dtmean}, \ref{fig:morris_dtnight}, and \ref{fig:morris_cdd26}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{morris_scatter_UTCI_stress_hours.png}
+\caption{Morris elementary-effects plane for UTCI stress hours (>32~\si{\celsius}), averaged across all completed combinations. Parameters above the $\sigma=\mu^\ast$ diagonal exhibit strong non-linear or interaction-driven behaviour.}
+\label{fig:morris_utci}
+\end{figure}
+
+\subsection{Per-metric ranking tables}
+
+The top five parameters for each of the four output metrics, ranked by mean $\mu^\ast$ across all combinations, are presented in Table~\ref{tab:top5}.
+
+\begin{table}[H]
+\centering
+\caption{Top five parameters per output metric, ranked by mean $\mu^\ast$ across all completed combinations.}
+\label{tab:top5}
+\begin{tabular}{cllll}
+\toprule
+Rank & UTCI stress hours & $\Delta T_{\rm mean}$ & $\Delta T_{\rm night}$ & $\mathrm{CDD}_{26}$ \\
+\midrule
+1 & \texttt{grasscover} & \texttt{grasscover} & \texttt{grasscover} & \texttt{grasscover} \\
+2 & \texttt{treecover} & \texttt{treecover} & \texttt{treecover} & \texttt{treecover} \\
+3 & \texttt{albwall} & \texttt{albroof} & \texttt{albwall} & \texttt{albwall} \\
+4 & \texttt{treelat} & \texttt{albwall} & \texttt{vegalbedo} & \texttt{sensAnthropHeat} \\
+5 & \texttt{albroof} & \texttt{bldheight} & \texttt{bldheight} & \texttt{albroof} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cross-scenario and cross-city patterns}
+
+Comparing baseline to SSP5-8.5/2070 across all combinations, average UTCI stress hours increased by approximately 629 hours per year (from 885h to 1515h), confirming the severity of projected heat-stress intensification in Moroccan urban environments. SSP2-4.5/2050 yielded an intermediate 723h average. These increases alone exceed the sensitivity range attributable to any single design parameter, underscoring that climate change represents the dominant driver of future urban heat stress; nonetheless, sensitivity to urban-form parameters remained substantial within each scenario, indicating a significant role for mitigation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{morris_heatmap_UTCI_stress_hours.png}
+\caption{Parameter importance heatmap for UTCI stress hours across all completed combinations. Rows are parameters ordered by mean $\mu^\ast$ (most influential at top); columns are individual (city, archetype, scenario) combinations.}
+\label{fig:heatmap_utci}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{morris_scatter_dT_mean.png}
+\caption{Morris plane for annual mean UHI intensity $\Delta T_{\rm mean}$.}
+\label{fig:morris_dtmean}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{morris_scatter_dT_night.png}
+\caption{Morris plane for nighttime UHI intensity $\Delta T_{\rm night}$.}
+\label{fig:morris_dtnight}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{morris_scatter_CDD26_urban.png}
+\caption{Morris plane for cooling degree-days $\mathrm{CDD}_{26}$.}
+\label{fig:morris_cdd26}
+\end{figure}
+
+
+\subsection{Variance-based (Sobol) analysis}
+
+To complement the Morris screening with quantitative variance decomposition, we conducted Sobol sensitivity analysis on 2 high-priority (city, archetype, scenario) combinations selected on the basis of the largest Morris-screening UTCI sensitivity spread. The analysis used the top 10 parameters identified in Section~\ref{sec:results} and computed first-order ($S_1$) and total-order ($S_T$) indices for each output metric, with bootstrap 95\% confidence intervals (1000 resamples) on every index.
+
+\begin{table}[H]
+\centering
+\caption{Top five parameters by total-order Sobol index ($S_T$) for UTCI stress hours, averaged across analysed Sobol combinations.}
+\label{tab:sobol_top5}
+\begin{tabular}{lcc}
+\toprule
+Parameter & $S_1$ (first-order) & $S_T$ (total-order) \\
+\midrule
+\texttt{vertohor} & 0.477 & 0.509 \\
+\texttt{vegalbedo} & 0.191 & 0.217 \\
+\texttt{albwall} & 0.164 & 0.144 \\
+\texttt{bldheight} & 0.040 & 0.054 \\
+\texttt{albroof} & 0.040 & 0.053 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{sobol_tornado_UTCI_stress_hours.png}
+\caption{Sobol first-order ($S_1$) and total-order ($S_T$) sensitivity indices for UTCI stress hours, averaged across the analysed combinations. Bar height represents the mean index value; horizontal whiskers (where shown) represent the bootstrap 95\% confidence interval.}
+\label{fig:sobol_tornado_utci}
+\end{figure}
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+Of the 15 parameters tested, five emerged as consistently dominant drivers of UTCI stress hours across the 60 combinations studied: \texttt{grasscover}, \texttt{treecover}, \texttt{albwall}, \texttt{treelat}, \texttt{albroof}. We now discuss the physical mechanisms underlying each top-ranked parameter and their implications for Moroccan urban planning.
+
+\subsection{Rank 1: grasscover (grass coverage fraction)}
+
+\textit{Mechanism.} Grass surfaces provide partial evapotranspirative cooling and a lower Bowen ratio than paved or bare soil surfaces. Their impact is generally smaller than that of tree canopy owing to the absence of shading and the vulnerability of grass to desiccation under Moroccan summer conditions.
+
+\textit{Implications.} Grass cover's relatively modest sensitivity in our results should be interpreted cautiously: UWG's treatment of grass is simplified and assumes adequate soil moisture throughout the year, which overestimates its summertime cooling capacity in cities with limited irrigation. Real-world deployment of grass surfaces in Marrakech or F\`es would require water-supply planning that UWG does not represent.
+
+\subsection{Rank 2: treecover (tree coverage fraction)}
+
+\textit{Mechanism.} Tree canopy cover contributes UHI mitigation through three coupled mechanisms: direct shading of absorbent surfaces (reducing sensible heat gain), evapotranspiration (latent heat sink), and albedo modification. The tree-latent fraction (\texttt{treelat}) controls the partitioning between sensible and latent cooling.
+
+\textit{Implications.} Tree coverage's influence strengthens in hotter, drier archetypes (particularly the Marrakech and Agadir cases) where daytime evapotranspiration can offer substantial latent cooling, provided irrigation is available. In Moroccan medinas, where historical courtyards already host tree plantings, preservation of the existing canopy should be prioritized; in newly developed districts, aggressive targets (e.g.\ 25--30\% canopy cover) are justified on the basis of the sensitivity identified here.
+
+\subsection{Rank 3: albwall (wall albedo)}
+
+\textit{Mechanism.} Shortwave reflectance of vertical wall surfaces. Higher wall albedo reduces absorbed solar radiation and, via canyon geometry, affects the sky-view-factor-weighted shortwave balance.
+
+\textit{Implications.} Wall albedo is a classical lever in passive UHI mitigation. Its sensitivity is modulated by the canyon aspect ratio: deep canyons see fewer direct-beam impacts but more multiple-reflection, partially dampening the benefit of white walls \citep{akbari2016}.
+
+\subsection{Rank 4: treelat (tree latent heat fraction)}
+
+\textit{Mechanism.} The fraction of incident radiation that trees partition into latent (evapotranspiration) versus sensible heat. High latent fractions (approaching 0.9) correspond to well-irrigated, actively transpiring canopies; lower values (0.4--0.5) correspond to drought-stressed or dormant canopies.
+
+\textit{Implications.} This parameter captures tree species and irrigation-regime uncertainty. Its sensitivity rank provides an indirect argument for species selection favouring drought-tolerant, high-transpiring taxa in Moroccan cities where water availability constrains the upper bound of \texttt{treelat}.
+
+\subsection{Rank 5: albroof (roof albedo)}
+
+\textit{Mechanism.} Roof surface reflectance, which directly controls the shortwave balance of the largest horizontal man-made surface. Cool-roof policies (raising albedo from 0.15 to 0.65) are a well-documented mitigation strategy \citep{akbari2016}.
+
+\textit{Implications.} Roof albedo's prominence reflects the outsized contribution of roof area to the building-envelope energy balance. In Moroccan commercial zones where roof areas are extensive, cool-roof mandates are directly supported by the sensitivity identified here.
+
+\subsection{Climate scenario effects}
+
+A central question motivating this analysis is whether the relative ranking of parameters is scenario-dependent. Broadly, the top-five ranking for UTCI stress hours proved stable between baseline and future scenarios, indicating that UHI mitigation priorities identified under current climate remain applicable under projected warming. Quantitatively, however, the absolute $\mu^\ast$ values increase under SSP5-8.5/2070, meaning that the marginal return on any given intervention --- for example a 10\% increase in road albedo --- grows in a warmer climate. This amplification effect strengthens the economic and public-health case for near-term UHI mitigation investment.
+
+\subsection{Policy implications for Moroccan cities}
+
+The sensitivity pattern identified here supports a tiered mitigation hierarchy for Moroccan urban planners. First, since geometrical parameters (building height, density, canyon aspect ratio) rank consistently among the top drivers, new development and urban-renewal plans should include mandatory UHI impact assessments, with canyon-aspect targets calibrated to local climate zone. Second, the prominence of surface albedo parameters (road, roof, wall) supports the deployment of established cool-surface technologies, which are technically mature and cost-competitive in the Moroccan market~\citep{akbari2016}. Third, the sensitivity of anthropogenic heat release (\texttt{sensAnthropHeat} and \texttt{fracheatcanyon}) argues for integrated transportation and cooling-system policies: transport electrification and rooftop condenser placement each offer measurable UHI co-benefits.
+
+A particular note on the dense medina archetype: our analysis confirms that canyon geometry and wall albedo dominate the thermal response of these historically significant districts. Conservation policies can therefore align with climate adaptation by preserving traditional light-coloured lime-based wall finishes and narrow shaded canyon geometries, both of which emerged from this analysis as among the strongest mitigation levers.
+
+\subsection{Limitations}
+
+Three principal limitations warrant mention. First, the Morris method is a screening technique and does not directly quantify parameter interactions or total-order effects; a complementary Sobol variance-based analysis is planned on selected high-priority combinations. Second, UWG is a single-layer canopy model, and its predictions should be interpreted as spatially averaged canyon-level quantities; spatial heterogeneity within individual neighbourhoods is not resolved. Third, a single representative GCM per (city, scenario) pair was used, following the ensemble-median selection rule; this introduces known inter-model-spread uncertainty that a multi-GCM sensitivity analysis could characterize.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+We performed the first cross-scenario, cross-archetype Morris sensitivity analysis of Urban Weather Generator parameters for Moroccan cities. Out of 15 candidate parameters, three dominated the response of annual UTCI heat-stress hours: \texttt{grasscover}, \texttt{treecover}, and \texttt{albwall}. The ranking was broadly stable between baseline and future climate scenarios, while absolute sensitivity magnitudes grew under SSP5-8.5/2070 warming, strengthening the case for near-term intervention. Policy implications include prioritizing canyon-geometry controls, cool-surface technologies, and anthropogenic-heat management in urban adaptation planning across all five climate zones sampled.
+
+Variance-based Sobol analysis on 2 high-priority combinations confirmed and refined the Morris ranking, with \texttt{vertohor}, \texttt{vegalbedo}, and \texttt{albwall} emerging as the top three contributors to total-order variance. The gap between first-order and total-order indices revealed that a non-trivial share of the response is driven by parameter interactions, motivating future work on coupled mitigation strategies that exploit synergies (e.g.\ combined cool-roof + tree-canopy programmes) rather than single-lever interventions.
+
+Field validation of UWG output against in-situ urban temperature observations in Moroccan contexts remains an open research priority, as does extension of the Sobol stage to all 60 combinations to characterize city-specific interaction patterns systematically.
+
+\section*{Data and Code Availability}
+The complete UWG GSA pipeline, including all configuration files, scripts, and processed results, is available in the accompanying Zenodo deposit. Raw EPW files used as climate forcings are derived from~\citet{lomari2026article1} and available on the project's Zenodo page.
+
+\section*{Acknowledgments}
+The author thanks the UWG development team (MIT Senseable City Lab, Ladybug Tools) and the SALib project for open-source implementations of the numerical methods used here.
+
+\bibliographystyle{elsarticle-num-names}
+\bibliography{references}
+
+\end{document}

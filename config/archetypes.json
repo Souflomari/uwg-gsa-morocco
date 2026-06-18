@@ -1,0 +1,107 @@
+{
+  "Dense_medina_LCZ3": {
+    "nominal": {
+      "bldheight": 18,
+      "blddensity": 0.65,
+      "vertohor": 2.0,
+      "treecover": 0.05,
+      "grasscover": 0.03,
+      "treelat": 0.6,
+      "vegroof": 0.0,
+      "vegalbedo": 0.25,
+      "sensAnthropHeat": 15,
+      "albwall": 0.45,
+      "albroof": 0.30,
+      "albroad": 0.15,
+      "shgc": 0.55,
+      "fracheatcanyon": 0.7,
+      "uvalue_wall": 2.5
+    },
+    "bld": [
+      ["midriseapartment", "pre80", 0.7],
+      ["smalloffice", "pre80", 0.3]
+    ],
+    "charlength": 500,
+    "flr_h": 3.0,
+    "description": "Dense traditional medina fabric with narrow streets and heavy masonry"
+  },
+  "Modern_residential_LCZ6": {
+    "nominal": {
+      "bldheight": 15,
+      "blddensity": 0.30,
+      "vertohor": 0.8,
+      "treecover": 0.15,
+      "grasscover": 0.10,
+      "treelat": 0.7,
+      "vegroof": 0.05,
+      "vegalbedo": 0.25,
+      "sensAnthropHeat": 20,
+      "albwall": 0.30,
+      "albroof": 0.35,
+      "albroad": 0.12,
+      "shgc": 0.45,
+      "fracheatcanyon": 0.6,
+      "uvalue_wall": 1.5
+    },
+    "bld": [
+      ["midriseapartment", "pst80", 0.8],
+      ["smalloffice", "pst80", 0.2]
+    ],
+    "charlength": 800,
+    "flr_h": 3.0,
+    "description": "Modern open-plan residential with moderate vegetation"
+  },
+  "Commercial_LCZ2": {
+    "nominal": {
+      "bldheight": 25,
+      "blddensity": 0.50,
+      "vertohor": 2.0,
+      "treecover": 0.05,
+      "grasscover": 0.05,
+      "treelat": 0.5,
+      "vegroof": 0.10,
+      "vegalbedo": 0.25,
+      "sensAnthropHeat": 35,
+      "albwall": 0.25,
+      "albroof": 0.25,
+      "albroad": 0.10,
+      "shgc": 0.40,
+      "fracheatcanyon": 0.5,
+      "uvalue_wall": 1.2
+    },
+    "bld": [
+      ["largeoffice", "pst80", 0.5],
+      ["standaloneretail", "pst80", 0.3],
+      ["midriseapartment", "pst80", 0.2]
+    ],
+    "charlength": 1000,
+    "flr_h": 3.5,
+    "description": "Compact high-rise commercial district"
+  },
+  "Suburban_villa_LCZ8": {
+    "nominal": {
+      "bldheight": 8,
+      "blddensity": 0.20,
+      "vertohor": 0.4,
+      "treecover": 0.20,
+      "grasscover": 0.20,
+      "treelat": 0.8,
+      "vegroof": 0.0,
+      "vegalbedo": 0.25,
+      "sensAnthropHeat": 10,
+      "albwall": 0.40,
+      "albroof": 0.40,
+      "albroad": 0.20,
+      "shgc": 0.60,
+      "fracheatcanyon": 0.8,
+      "uvalue_wall": 2.0
+    },
+    "bld": [
+      ["midriseapartment", "pre80", 0.6],
+      ["smalloffice", "pre80", 0.4]
+    ],
+    "charlength": 1200,
+    "flr_h": 3.0,
+    "description": "Low-density suburban villas with gardens"
+  }
+}

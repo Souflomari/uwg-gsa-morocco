@@ -1,0 +1,59 @@
+\label{sec:methods}
+
+\subsection{Study area and cities}
+
+Five cities were selected to span the climatological and morphological diversity of urban Morocco: Casablanca and Tangier as Atlantic-facing coastal centres (ASHRAE zone 3C), F\`es as an interior continental plateau city (3A), Marrakech as a pre-Saharan hot-semi-arid city (2B), and Agadir as a southwestern mild-coastal city (3B). City coordinates, climate zones, and selected climate scenarios are summarized in Table~\ref{tab:cities}.
+
+{{TABLE_CITIES}}
+
+\subsection{Climate scenarios and weather files}
+
+For each city, three EnergyPlus Weather (EPW) files were used as rural forcings. The baseline file is a 2009--2023 Typical Meteorological Year derived from the TMYx procedure~\citep{tmyx2022}, obtained from~\texttt{climate.onebuilding.org}. Two future EPWs, corresponding to the SSP2-4.5 pathway at mid-century (centred on 2050) and the SSP5-8.5 pathway at late-century (centred on 2070), were taken from the ensemble generated in~\citet{lomari2026article1}, which morphs the baseline TMYx against nine CMIP6 general circulation models following Belcher et al.'s modified-delta method.
+
+For each (city, scenario) pair, the GCM whose annual mean near-surface air temperature (\texttt{tas\_mean}) was closest to the 9-model ensemble median was selected as the representative forcing. The chosen models per combination are given in Table~\ref{tab:gcms}.
+
+{{TABLE_GCMS}}
+
+\subsection{Urban Weather Generator model}
+
+UWG~\citep{bueno2012} is a coupled single-zone urban-canyon and building-energy model that takes a rural EPW file as input and produces a modified EPW file representing the microclimate inside a user-defined urban canopy. The canyon temperature and humidity at each timestep are derived from surface energy balances for walls, roofs, roads, and the two-layer urban boundary layer, driven by incoming solar and longwave radiation, rural winds aloft, and anthropogenic heat from traffic and building HVAC systems. In this study, full-year simulations were conducted with a 150--300~\si{\second} simulation timestep and 3600~\si{\second} weather timestep, using UWG v5.8.13~\citep{ladybugtools2024}.
+
+\subsection{Urban archetypes}
+
+Four Local Climate Zone (LCZ) archetypes~\citep{stewart2012} were selected to represent the dominant Moroccan urban typologies: a dense traditional medina (LCZ 3 --- compact low/mid-rise with heavy masonry), a modern residential district (LCZ 6 --- open low-rise with moderate vegetation), a commercial core (LCZ 2 --- compact mid-rise with minimal vegetation), and a suburban villa neighbourhood (LCZ 8 --- low-rise with extensive private gardens). Nominal values for each archetype are given in Table~\ref{tab:archetypes}. Each archetype specifies a building stock composition (DOE reference-building types and vintages), a characteristic site length scale, and nominal values for all 15 GSA parameters.
+
+{{TABLE_ARCHETYPES}}
+
+\subsection{Parameters and ranges}
+
+Fifteen continuous UWG parameters were selected for analysis, spanning five physical domains: urban geometry (3 parameters), vegetation (5), anthropogenic heat (1), surface materials (3), and building energy (3). Ranges were chosen to encompass the full plausible envelope for Moroccan urban conditions based on published surveys and the authors' field familiarity. The parameters, their ranges, and their physical domain are listed in Table~\ref{tab:params}.
+
+{{TABLE_PARAMS}}
+
+A physical admissibility constraint was enforced throughout the sampling, requiring that the sum of building plan density, tree coverage, and grass coverage not exceed unity; samples violating this constraint were projected onto the feasible set by reducing grass coverage first, then tree coverage. The wall U-value was implemented by scaling the thermal conductivities of the reference wall construction layers proportionally to achieve the target U-value, preserving the relative thermal-mass distribution.
+
+\subsection{Output metrics}
+
+Four complementary metrics were computed from each urban EPW output:
+\begin{itemize}
+  \item \textbf{UTCI stress hours} --- the annual count of hours with Universal Thermal Climate Index exceeding 32~\si{\celsius}, corresponding to the lower bound of \textit{strong heat stress}~\citep{brode2012}. Mean Radiant Temperature for the UTCI calculation was computed from EPW shortwave radiation using a simplified outdoor Solar-Cal approximation for a standing person with absorptivity 0.7.
+  \item \textbf{\(\Delta T_{\text{mean}}\)} --- the annual mean near-surface air-temperature difference between the urban (UWG-modified) and rural (input) EPWs.
+  \item \textbf{\(\Delta T_{\text{night}}\)} --- the same difference restricted to nighttime hours (22:00--06:00 local time), which isolates the canopy-trapped heat-release signature.
+  \item \textbf{CDD\(_{26}\)} --- cooling degree-days, base 26~\si{\celsius}, computed from daily mean temperature in the urban EPW. This threshold approximates typical indoor comfort cooling activation in unconditioned Moroccan dwellings.
+\end{itemize}
+
+\subsection{Morris sensitivity analysis design}
+
+The Morris elementary effects method~\citep{morris1991, campolongo2007} was implemented via the SALib library~\citep{herman2017}. For each of the 60 (city, archetype, scenario) combinations, $r={{MORRIS_R}}$ trajectories were generated with the SALib \texttt{morris.sample} function at 4 grid levels, yielding $r(k+1) = {{RUNS_PER_COMBO}}$ UWG simulations per combination and ${{TOTAL_MORRIS_RUNS}}$ total. A deterministic random seed, derived from the combination identifier, ensured reproducibility.
+
+For each output metric, the Morris analysis computed for each parameter:
+\begin{itemize}
+  \item the mean absolute elementary effect \(\mu^\ast\) (overall importance), and
+  \item the standard deviation of elementary effects \(\sigma\) (non-linearity / interaction strength).
+\end{itemize}
+
+Parameters plotted above the \(\sigma = \mu^\ast\) diagonal in the Morris plane are flagged as exhibiting strong non-linear or interaction-dominated behaviour and are candidates for second-stage variance-based analysis. Ninety-five percent confidence intervals for $\mu^\ast$ were obtained by bootstrap resampling (1000 replicates).
+
+\subsection{Parallel execution and reproducibility}
+
+Simulations were executed using a Python multiprocessing pool with incremental CSV checkpointing. Each UWG run was encapsulated in a try/except block with a 5-minute timeout; numerically unstable combinations (typically those with extreme values of building density, canyon aspect ratio, and solar heat gain coefficient) triggered an automatic fallback from 300~\si{\second} to 150~\si{\second} simulation timestep. The complete pipeline is released under an MIT licence at the URL given in the Data and Code Availability statement.

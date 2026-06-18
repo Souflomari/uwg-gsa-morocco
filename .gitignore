@@ -1,0 +1,39 @@
+# ===== Article-2 UWG GSA pipeline =====
+# Track: code + config + INPUT weather files + manuscript source + headline result tables.
+# Ignore: virtualenv, caches, generated/bulk outputs, per-run intermediates, LaTeX build, local files.
+
+# --- virtualenv & python caches (rebuild from requirements.txt) ---
+.venv/
+__pycache__/
+*.pyc
+
+# --- generated / bulk outputs (regenerable) ---
+results/figures/
+results/uwg_epws/
+results/morris_results.csv
+results/sobol_results.csv
+# per-run intermediates -- keep the headline tables at results/<method>/ root
+results/morris/*/
+results/sobol/*/
+*.log
+*.pid
+
+# NOTE: config/cities_epws/*.epw are INPUT data (study boundary conditions) and are
+# tracked on purpose. Only generated EPWs (results/uwg_epws/) are ignored above.
+
+# --- LaTeX build (keep .tex and .bib) ---
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.synctex.gz
+manuscript/*.pdf
+
+# --- editor / OS / agent / local ---
+.claude/
+*.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

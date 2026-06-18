@@ -1,0 +1,32 @@
+{
+  "top_params": [
+    "grasscover",
+    "treecover",
+    "albwall",
+    "treelat",
+    "albroof",
+    "bldheight",
+    "vertohor",
+    "vegalbedo",
+    "sensAnthropHeat",
+    "albroad"
+  ],
+  "mean_mu_star": {
+    "grasscover": 69.42945073261201,
+    "treecover": 25.141140423149988,
+    "albwall": 12.187184666985216,
+    "treelat": 11.777303884788664,
+    "albroof": 11.743455315953545,
+    "bldheight": 11.632203032201684,
+    "vertohor": 11.548831505327227,
+    "vegalbedo": 11.4988271193692,
+    "sensAnthropHeat": 11.275235078457824,
+    "albroad": 11.06260127586711,
+    "blddensity": 11.013538208624636,
+    "vegroof": 10.888428142135702,
+    "fracheatcanyon": 10.5959793896582,
+    "uvalue_wall": 10.493328159607726,
+    "shgc": 10.341328291917154
+  },
+  "metric_used": "UTCI_stress_hours"
+}

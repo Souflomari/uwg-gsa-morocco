@@ -1,0 +1,44 @@
+{
+  "num_vars": 15,
+  "names": [
+    "bldheight",
+    "blddensity",
+    "vertohor",
+    "treecover",
+    "grasscover",
+    "treelat",
+    "vegroof",
+    "vegalbedo",
+    "sensAnthropHeat",
+    "albwall",
+    "albroof",
+    "albroad",
+    "shgc",
+    "fracheatcanyon",
+    "uvalue_wall"
+  ],
+  "bounds": [
+    [6, 30],
+    [0.15, 0.70],
+    [0.3, 2.5],
+    [0.0, 0.30],
+    [0.0, 0.25],
+    [0.4, 0.9],
+    [0.0, 0.50],
+    [0.15, 0.35],
+    [4, 50],
+    [0.15, 0.60],
+    [0.15, 0.70],
+    [0.08, 0.50],
+    [0.25, 0.80],
+    [0.3, 0.9],
+    [0.5, 3.5]
+  ],
+  "groups": {
+    "Geometry": ["bldheight", "blddensity", "vertohor"],
+    "Vegetation": ["treecover", "grasscover", "treelat", "vegroof", "vegalbedo"],
+    "Traffic": ["sensAnthropHeat"],
+    "Materials": ["albwall", "albroof", "albroad"],
+    "Building_energy": ["shgc", "fracheatcanyon", "uvalue_wall"]
+  }
+}
